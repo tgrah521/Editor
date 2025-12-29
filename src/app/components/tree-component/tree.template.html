@@ -1,0 +1,19 @@
+<ul>
+    @for (node of nodes; track node.path) {
+    <li>
+        <span (click)="toggle(node, node.depth)" [ngStyle]="{'padding-left.px': node.depth * 20}"
+            style="cursor: pointer">
+            @if (node.type === 'directory') {
+            {{ node.expanded ? '📂' : '📁' }}
+            } @else {
+            📄
+            }
+            {{ node.name }}
+        </span>
+
+        @if (node.expanded && node.children?.length) {
+        <app-tree [nodes]="node.children"></app-tree>
+        }
+    </li>
+    }
+</ul>

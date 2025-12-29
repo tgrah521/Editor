@@ -1,0 +1,24 @@
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #292929;
+    overflow: hidden;
+    color: white;
+    padding: 1rem;
+    box-sizing: border-box;
+    transition: width 0.3s ease;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    margin: 0.75rem 0;
+
+    &:hover {
+        color: white;
+    }
+}
+
+.sidebar a:hover {
+    color: white;
+}
