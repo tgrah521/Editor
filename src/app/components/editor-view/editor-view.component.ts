@@ -106,7 +106,12 @@ export class EditorViewComponent {
 
 
   revertChanges() {
-
+    const file = this.currentFile()
+    if (file && file.content && file.newContent) {
+      file.newContent = file.content;
+      this.monacoEditor.setValue(file.newContent)
+    }
+    this.fileService.currentFile.set(file)
   }
 
 

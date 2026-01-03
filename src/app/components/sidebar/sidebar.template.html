@@ -1,16 +1,13 @@
-<nav class="sidebar">
-  <button class="button is-primary" (click)="loadRoot()">Datei auswählen</button>
-</nav>
+<div class="box is-four-fifths">
+  <ul>
+    @for (tree of tree(); track tree.path) {
+    <span (click)="toggle(tree)">
+      {{ tree.type === 'directory' ? '📁' : '📄' }} {{ tree.name }}
+    </span>
 
-
-<ul>
-  @for (tree of tree(); track tree.path) {
-  <span (click)="toggle(tree)">
-    {{ tree.type === 'directory' ? '📁' : '📄' }} {{ tree.name }}
-  </span>
-
-  @if (tree.expanded) {
-  <app-tree [nodes]="tree.children!"></app-tree>
-  }
-  }
-</ul>
+    @if (tree.expanded) {
+    <app-tree [nodes]="tree.children!"></app-tree>
+    }
+    }
+  </ul>
+</div>

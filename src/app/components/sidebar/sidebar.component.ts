@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { TreeComponent } from "../tree-component/tree-component";
+import { TreeService } from '../../service/tree.service';
 
 @Component({
   selector: 'app-sidebar-component',
@@ -9,21 +10,10 @@ import { TreeComponent } from "../tree-component/tree-component";
 })
 export class SidebarComponent {
 
-  tree = signal<TreeNode[] | null>(null)
-  constructor() { }
-
-  async loadRoot() {
-    const rootPath = await (window as any).electronAPI.chooseDirectory();
-    if (!rootPath) return;
-
-    this.tree.set([{
-      name: rootPath.split(/[\\/]/).pop(),
-      path: rootPath,
-      type: 'directory',
-      expanded: false,
-      children: []
-    }]);
-  }
+  tree = computed(() =>
+    this.treeService.tree()
+  )
+  constructor(private treeService: TreeService) { }
 
   async toggle(node: TreeNode) {
     if (node.type !== 'directory') return;

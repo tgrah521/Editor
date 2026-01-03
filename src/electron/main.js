@@ -13,6 +13,7 @@ function createWindow() {
       contextIsolation: true,
     }
   });
+  win.removeMenu()
 
   if (isDev) {
     win.loadURL('http://localhost:4200');
